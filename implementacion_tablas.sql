@@ -1,0 +1,25 @@
+CREATE TABLE CLIENTE (
+    ClienteID INT PRIMARY KEY IDENTITY(1,1),
+    Nombre VARCHAR(100) NOT NULL,
+    Edad INT CHECK (Edad >= 18),
+    Email VARCHAR(150) UNIQUE NOT NULL,
+    Telefono VARCHAR(20),
+    Direccion_Entrega VARCHAR(255),
+    Fecha_Registro DATETIME DEFAULT GETDATE()
+);
+CREATE TABLE PRODUCTO (
+    ProductoID INT PRIMARY KEY IDENTITY(1,1),
+    Nombre_Producto VARCHAR(100) NOT NULL,
+    Descripcion TEXT,
+    Precio DECIMAL(10, 2) NOT NULL,
+    Stock_Disponible INT NOT NULL DEFAULT 0,
+    Categoria VARCHAR(50)
+  CREATE ROLE Rol_Cajero;
+CREATE ROLE Rol_Servicio_Cliente;
+CREATE ROLE Rol_Marketing;
+GRANT SELECT ON CLIENTE TO Rol_Cajero;
+GRANT SELECT, UPDATE (Stock_Disponible) ON PRODUCTO TO Rol_Cajero;
+GRANT SELECT, UPDATE ON CLIENTE TO Rol_Servicio_Cliente;
+GRANT SELECT ON PRODUCTO TO Rol_Servicio_Cliente;
+GRANT SELECT ON CLIENTE TO Rol_Marketing;
+GRANT SELECT ON PRODUCTO TO Rol_Marketing;
